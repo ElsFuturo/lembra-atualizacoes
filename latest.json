@@ -1,8 +1,12 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "url": "",
   "sha256": "",
-  "notes": "Atualizações automáticas dentro da app.",
-  "minApk": "1.2.0",
-  "date": "2026-12-01"
+  "notes": "Widget no ecrã inicial, novo ícone e botão para partilhar o Lembra.",
+  "minApk": "1.3.0",
+  "date": "2026-12-01",
+  "apkVersion": "1.3.0",
+  "apkFile": "Lembra.apk",
+  "apkNotes": "Widget no ecrã inicial, novo ícone e botão para partilhar o Lembra.",
+  "apkSize": 2409217
 }

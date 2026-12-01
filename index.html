@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lembra — baixar a app para Android</title>
+<meta name="description" content="Lembra: a agenda que lembra ligações, reuniões e pagamentos, mesmo sem internet. Baixe grátis para Android.">
+<meta property="og:title" content="Lembra — nunca mais se esqueça de uma ligação, reunião ou pagamento">
+<meta property="og:description" content="Baixe grátis para Android. Funciona sem internet.">
+<meta property="og:image" content="img/icon.png">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro e acolhedor, para quem nunca instalou uma app fora da Play Store
+   IDEA: o mesmo instrumento do app — mostrador preto com ponteiro laranja
+   PICTURE: os ecrãs reais do Lembra em fila, num telemóvel desenhado
+   COLOUR and TYPE: alumínio #e9eaec, preto #111214, laranja #ff4f00; Geist
+   LAYOUT: herói com botão grande, ecrãs, passos de instalação por marca, perguntas */
+:root{--bg:#e9eaec;--card:#fff;--ink:#111214;--mut:#5b5f66;--line:#d4d6da;--acc:#ff4f00;--accInk:#c23a00;--accSoft:#fff1ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+a{color:var(--accInk)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+header.hero{background:var(--ink);color:#f2f2f3;padding:28px 0 0;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.top img{width:34px;height:34px;border-radius:9px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:end;padding-top:34px}
+.hgrid>div:first-child{align-self:center;padding-bottom:30px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance;font-weight:700}
+.lead{font-size:18px;color:#c9ccd1;margin:0 0 26px;max-width:34em}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:18px 28px;border-radius:18px;box-shadow:0 10px 30px rgba(255,79,0,.35)}
+.dl svg{width:24px;height:24px}
+.dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.meta{color:#a3a7ae;font-size:14px;margin:12px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 40px}
+.chips span{border:1px solid #2f3238;border-radius:99px;padding:6px 12px;font-size:14px;color:#d6d8dc}
+.phones{display:flex;gap:16px;justify-content:center;align-items:flex-end}
+.phone{flex:none;width:min(46%,230px);border-radius:30px 30px 0 0;background:#000;padding:10px 10px 0;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.phone img{display:block;width:100%;height:auto;border-radius:22px 22px 0 0}
+.phone{max-height:520px;overflow:hidden}
+.phone.b{width:min(40%,200px);opacity:.92}
+.ios{display:none;background:#26292e;border-radius:14px;padding:14px 16px;margin:0 0 20px;color:#f2f2f3;font-size:15px}
+section{padding:clamp(40px,6vw,72px) 0}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 28px;max-width:40em}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border-radius:20px;padding:20px 22px;box-shadow:0 1px 0 var(--line);position:relative}
+.step b{display:block;font-size:18px;margin-bottom:6px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:18px;right:20px;width:34px;height:34px;border-radius:50%;background:var(--accSoft);color:var(--accInk);display:grid;place-items:center;font-weight:700}
+.step p{margin:0;color:#33363b;font-size:16px;padding-right:34px}
+.msg{display:block;background:#f3f3f4;border-left:3px solid var(--acc);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:14px;color:#33363b}
+.brands{display:grid;gap:10px;margin-top:22px}
+details{background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line)}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+summary::after{content:"+";font-size:24px;color:var(--accInk)}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+details>div{padding:0 20px 18px;color:#33363b;font-size:16px}
+details ol{margin:0;padding-left:20px}details li{margin-bottom:6px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.f{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 1px 0 var(--line)}
+.f b{display:block;font-size:17px;margin-bottom:4px}.f p{margin:0;color:var(--mut);font-size:15px}
+.f i{display:block;width:10px;height:10px;border-radius:50%;margin-bottom:12px;background:var(--c)}
+.dark{background:var(--ink);color:#f2f2f3}
+.dark .sub{color:#c9ccd1}
+.share{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.qr{background:#fff;border-radius:18px;padding:14px;width:190px}
+.qr img{display:block;width:100%}
+.btn2{display:inline-flex;align-items:center;gap:8px;background:#26292e;color:#fff;border:0;border-radius:14px;padding:14px 18px;font:600 16px Geist,system-ui,sans-serif;cursor:pointer;margin:6px 8px 0 0;min-height:48px}
+.btn2:focus-visible{outline:2px solid var(--acc)}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;display:none;z-index:9}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr;gap:10px}.hgrid>div:first-child{padding-bottom:0}.phone{max-height:400px}.feat{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.share{grid-template-columns:1fr}.qr{width:160px}}
+@media(max-width:520px){.feat{grid-template-columns:1fr}.dl{width:100%;justify-content:center}body{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.dl{transition:transform .15s}.dl:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><img src="img/icon-192.png" alt="">Lembra</div>
+    <div class="hgrid">
+      <div>
+        <h1>Nunca mais se esqueça de uma ligação, reunião ou pagamento</h1>
+        <p class="lead">O Lembra avisa um dia antes, de manhã, uma hora antes e cinco minutos antes. Funciona sem internet e é grátis.</p>
+        <div class="ios" id="ios">Está num iPhone. Por agora o Lembra só existe para Android. Abra esta página num telemóvel Android ou envie o link a quem tenha um.</div>
+        <a class="dl" id="dl" href="Lembra.apk" download="Lembra.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar o Lembra para Android</a>
+        <p class="meta" id="meta">Versão <span id="ver">1.3.0</span> · cerca de 2 MB · Android 8 ou mais recente</p>
+        <div class="chips"><span>Sem internet</span><span>Avisos com o ecrã bloqueado</span><span>29 sons</span><span>Widget no ecrã inicial</span><span>Atualiza-se sozinho</span></div>
+      </div>
+      <div class="phones"><div class="phone"><img src="img/hoje.webp" alt="Ecrã Hoje do Lembra, com a régua do dia e os compromissos" width="540" height="1080"></div><div class="phone b"><img src="img/sons.webp" alt="Escolha de sons de notificação no Lembra" width="540" height="1080" loading="lazy"></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="instalar">
+  <div class="wrap">
+    <h2>Como instalar, em 4 passos</h2>
+    <p class="sub">O Lembra ainda não está na Play Store, por isso o Android pede uma autorização na primeira vez. É normal e só se faz uma vez.</p>
+    <div class="steps">
+      <div class="step"><b>Toque em “Baixar o Lembra”</b><p>Se o Chrome perguntar se quer manter o ficheiro, toque em <b style="display:inline;font-size:inherit">Transferir mesmo assim</b>.<span class="msg">“Este tipo de ficheiro pode ser prejudicial”: o Chrome mostra este aviso para qualquer app que não venha da Play Store.</span></p></div>
+      <div class="step"><b>Abra o ficheiro</b><p>Toque em <b style="display:inline;font-size:inherit">Abrir</b> na notificação de transferência concluída. Se a fechou, abra a app Ficheiros e vá a Transferências.</p></div>
+      <div class="step"><b>Autorize desta vez</b><p>Se aparecer “Por motivos de segurança, não é permitido instalar apps desconhecidas desta origem”, toque em <b style="display:inline;font-size:inherit">Definições</b>, ative <b style="display:inline;font-size:inherit">Permitir desta origem</b> e volte atrás. Veja abaixo o caminho exato para a sua marca.</p></div>
+      <div class="step"><b>Instale e abra</b><p>Toque em <b style="display:inline;font-size:inherit">Instalar</b>. Se o Google Play Protect avisar, toque em <b style="display:inline;font-size:inherit">Mais detalhes → Instalar mesmo assim</b>. Ao abrir, permita as notificações.</p></div>
+    </div>
+    <div class="brands">
+      <details><summary>Samsung</summary><div><ol><li>Abra Definições → Aplicações.</li><li>Toque nos três pontos (⋮) → Acesso especial → Instalar aplicações desconhecidas.</li><li>Escolha Chrome (ou Ficheiros, se abriu por lá) e ative Permitir desta origem.</li></ol></div></details>
+      <details><summary>Xiaomi, Redmi e POCO</summary><div><ol><li>Abra Definições → Privacidade (ou Proteção da privacidade).</li><li>Toque em Permissões especiais → Instalar apps desconhecidas.</li><li>Escolha Chrome e ative. Se aparecer um aviso de 10 segundos, espere e confirme.</li></ol></div></details>
+      <details><summary>Tecno, Infinix e Itel</summary><div><ol><li>Abra Definições → Apps (ou Gestão de apps).</li><li>Toque em Acesso especial às apps → Instalar apps desconhecidas.</li><li>Escolha Chrome e ative Permitir desta origem.</li></ol></div></details>
+      <details><summary>Huawei e Honor</summary><div><ol><li>Abra Definições → Segurança → Mais definições.</li><li>Toque em Instalar apps de fontes externas.</li><li>Escolha o navegador ou Ficheiros e ative.</li></ol></div></details>
+      <details><summary>Outras marcas (Motorola, Nokia, Oppo, Vivo, Realme…)</summary><div>Abra Definições e procure por “desconhecidas” na lupa de pesquisa. Vai aparecer “Instalar apps desconhecidas”: escolha o Chrome e ative.</div></details>
+      <details><summary>Depois de instalar: para os avisos chegarem sempre</summary><div><ol><li>Abra o Lembra e permita as notificações.</li><li>Se aparecer “Alarmes e lembretes”, ative para o Lembra.</li><li>Em Definições → Apps → Lembra → Bateria, escolha Sem restrições. Em Xiaomi, Tecno, Infinix e Itel isto é muito importante.</li><li>No Lembra, toque em Mais → Adicionar o widget ao ecrã inicial.</li></ol></div></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>O que o Lembra faz</h2>
+    <p class="sub">Feito para empresários e pessoas com a agenda cheia.</p>
+    <div class="feat">
+      <div class="f"><i style="--c:#a3176f"></i><b>Reuniões</b><p>Avisa um dia antes, de manhã, uma hora antes e “já vai começar” 5 minutos antes. Regista se foi feita, adiada ou cancelada, e guarda a ata.</p></div>
+      <div class="f"><i style="--c:#2463eb"></i><b>Ligações</b><p>Botão para ligar direto. Pergunta se atenderam e o que ficou combinado. Avisa quando passa muito tempo sem falar com alguém.</p></div>
+      <div class="f"><i style="--c:#e24600"></i><b>Pagamentos e impostos</b><p>IVA, IRT, INSS, renda e salários repetem-se todos os meses. Guarde a foto do comprovativo.</p></div>
+      <div class="f"><i style="--c:#ff4f00"></i><b>Agenda da manhã e balanço da noite</b><p>De manhã, o plano do dia. À noite, o que fez e o que passa para amanhã.</p></div>
+      <div class="f"><i style="--c:#0e7c86"></i><b>Escreva ou fale</b><p>“Ligar ao Paulo amanhã às 10” e o lembrete fica criado. Também cria lembretes a partir de mensagens do WhatsApp.</p></div>
+      <div class="f"><i style="--c:#4a4f57"></i><b>Histórico e cópias</b><p>Veja qualquer data, baixe em PDF ou Excel e tenha uma cópia de segurança automática todos os meses.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap share">
+    <div>
+      <h2>Partilhe o link, não o ficheiro</h2>
+      <p class="sub">Em vez de mandar o APK pelo WhatsApp, envie este link. A pessoa abre, baixa a versão mais recente e segue os passos. Num computador, aponte a câmara do telemóvel para o código.</p>
+      <button class="btn2" id="sh">Partilhar o link</button><button class="btn2" id="cp">Copiar o link</button>
+      <p class="meta" style="margin-top:14px">elsfuturo.github.io/lembra-atualizacoes</p>
+    </div>
+    <div class="qr"><img src="img/qr.svg" alt="Código QR para abrir esta página no telemóvel"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="brands">
+      <details><summary>É seguro instalar fora da Play Store?</summary><div>O aviso aparece para qualquer app que não venha da Play Store, não é por causa do Lembra. Baixe sempre a partir desta página, que tem a versão oficial. O Lembra não pede acesso aos contactos, às fotos nem à localização, e os seus dados ficam só no seu telemóvel.</div></details>
+      <details><summary>Precisa de internet?</summary><div>Não. Lembretes, avisos, sons e histórico funcionam sem internet. A internet só é usada para descarregar atualizações, que são pequenas (cerca de 60 KB).</div></details>
+      <details><summary>Como recebo as novidades?</summary><div>Depois de instalado, o Lembra atualiza-se sozinho quando tem internet. Raramente uma novidade precisa de reinstalar: nesse caso a app avisa, e basta voltar a esta página.</div></details>
+      <details><summary>E no iPhone?</summary><div>Por agora o Lembra é só para Android.</div></details>
+      <details><summary>Troquei de telemóvel. Perco tudo?</summary><div>Antes de trocar, abra Mais → Cópias de segurança → Baixar cópia em ficheiro e guarde o ficheiro (por exemplo, no seu e-mail). No telemóvel novo, instale o Lembra e use Restaurar.</div></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Lembra · <span id="notes"></span></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+{
+const ua=navigator.userAgent||'',url='https://elsfuturo.github.io/lembra-atualizacoes/';
+if(/iPhone|iPad|iPod/.test(ua)){document.getElementById('ios').style.display='block'}
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
+fetch('latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+  if(j.apkVersion){document.getElementById('ver').textContent=j.apkVersion}
+  if(j.apkFile){document.getElementById('dl').href=j.apkFile}
+  if(j.apkNotes){document.getElementById('notes').textContent='Novidades da versão '+(j.apkVersion||'')+': '+j.apkNotes}}).catch(()=>{});
+const txt='Experimente o Lembra: lembra-me de ligações, reuniões e pagamentos, mesmo sem internet.';
+document.getElementById('sh').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'Lembra',text:txt,url}).catch(()=>{});else{navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Link copiado'),()=>toast(url))}});
+document.getElementById('cp').addEventListener('click',()=>{navigator.clipboard.writeText(url).then(()=>toast('Link copiado'),()=>toast(url))});
+}
+</script>
+</body>
+</html>
